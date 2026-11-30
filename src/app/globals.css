@@ -1,26 +1,252 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================
+   BASIC SETUP
+========================= */
+
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #e8e1d7;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* =========================
+   MAIN INVITATION
+========================= */
+
+.invitation {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  background: #e8e1d7;
+}
+
+.paper {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #fffdf8,
+    #f5eee4
+  );
+}
+
+/* =========================
+   BLUE ENVELOPE
+========================= */
+
+.blue-envelope {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  background: #f9f4eb;
+}
+
+/* Blue Quilted Pattern */
+
+.blue-pattern {
+  width: 100%;
+  height: 290px;
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  background-color: #c5ddec;
+
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 17px,
+      #edf5fa 18px,
+      #edf5fa 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 17px,
+      #edf5fa 18px,
+      #edf5fa 20px
+    );
+
+  border-bottom-left-radius: 48% 20%;
+  border-bottom-right-radius: 48% 20%;
+
+  box-shadow: 0 5px 12px #a7a19a;
+}
+
+/* =========================
+   WAX SEAL
+========================= */
+
+.wax-seal {
+  position: absolute;
+  top: 260px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 125px;
+  height: 135px;
+  border-radius: 48%;
+
+  background: linear-gradient(
+    145deg,
+    #fff9ed,
+    #d8c5a9,
+    #fffaf0
+  );
+
+  box-shadow:
+    0 5px 12px #9e8c77,
+    inset 0 0 12px #c4ad91;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 5;
+}
+
+.seal-inner {
+  width: 100px;
+  height: 110px;
+
+  border: 2px solid #c7b394;
+  border-radius: 48%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #b5a083;
+}
+
+.seal-inner span {
+  font-family: Georgia, serif;
+  font-size: 52px;
+  font-style: italic;
+}
+
+.seal-inner small {
+  font-size: 20px;
+}
+
+/* =========================
+   BLUE TASSEL
+========================= */
+
+.tassel {
+  position: absolute;
+  top: 385px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 6;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tassel-knot {
+  width: 16px;
+  height: 30px;
+
+  background: #9fc5db;
+  border-radius: 10px;
+}
+
+.tassel-string {
+  width: 8px;
+  height: 15px;
+
+  background: #a9cde0;
+}
+
+.tassel-fringe {
+  width: 65px;
+  height: 170px;
+
+  background: linear-gradient(
+    90deg,
+    #91b9d0,
+    #d5e9f4,
+    #91b9d0
+  );
+
+  border-radius: 10% 10% 50% 50%;
+
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    100% 100%,
+    0 100%
+  );
+
+  box-shadow: 0 5px 10px #aaa;
+}
+
+/* =========================
+   INVITATION CARD
+========================= */
+
+.invitation-card {
+  background: #fffaf0;
+  border: 1px solid #d6c5a5;
+  box-shadow: 0 5px 15px #b8a990;
+}
+
+/* =========================
+   WELCOME SCREEN
+========================= */
+
+.welcome-card {
+  background: linear-gradient(
+    135deg,
+    #fffdf8,
+    #f5eee4
+  );
+
+  min-height: 100vh;
+  z-index: 0;
+}
+
+/* =========================
+   OLD DECORATIONS REMOVED
+========================= */
+
+/* .lace removed */
+/* .bottom-decoration removed */
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 430px) {
+  .paper {
+    width: 100%;
+  }
 }
