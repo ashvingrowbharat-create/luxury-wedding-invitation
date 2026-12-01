@@ -1,8 +1,5 @@
-
-import Envelope from "../components/Envelope";
-import CurtainReveal from "../components/CurtainReveal";
+import Opening from "../components/Opening";
 import CoupleIntroduction from "../components/CoupleIntroduction";
-import WeddingInvitation from "../components/WeddingInvitation";
 import SaveTheDate from "../components/SaveTheDate";
 import Countdown from "../components/Countdown";
 import WeddingEvents from "../components/WeddingEvents";
@@ -16,11 +13,8 @@ import Footer from "../components/Footer";
 
 export default function Home() {
   return (
-    <>
-      <Envelope />
-      <CurtainReveal />
+    <Opening>
       <CoupleIntroduction />
-      <WeddingInvitation />
       <SaveTheDate />
       <Countdown />
       <WeddingEvents />
@@ -31,6 +25,6 @@ export default function Home() {
       <RSVP />
       <MusicPlayer />
       <Footer />
-    </>
+    </Opening>
   );
 }

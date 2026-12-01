@@ -57,7 +57,7 @@ export default function Countdown() {
   ];
 
   return (
-    <section className="bg-[#fffaf2] px-4 py-20 text-center">
+    <section className="bg-[#FBEDE0] px-4 py-20 text-center">
 
       <p className="text-xs tracking-[5px] text-[#a88b68]">
         THE CELEBRATION BEGINS IN
