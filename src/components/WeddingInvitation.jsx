@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,7 +27,7 @@ function cleanGuestName(value) {
     .join(" ");
 }
 
-export default function GuestCard() {
+function GuestCardContent() {
   const sectionRef = useRef(null);
   const searchParams = useSearchParams();
 
@@ -133,5 +133,13 @@ export default function GuestCard() {
         </div>
       </div>
     </section>
+  );
+}
+
+export default function GuestCard() {
+  return (
+    <Suspense fallback={null}>
+      <GuestCardContent />
+    </Suspense>
   );
 }
