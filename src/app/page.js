@@ -1,5 +1,6 @@
 import Opening from "../components/Opening";
 import CoupleIntroduction from "../components/CoupleIntroduction";
+import Weddinginvitation from "../components/WeddingInvitation";
 import SaveTheDate from "../components/SaveTheDate";
 import Countdown from "../components/Countdown";
 import WeddingEvents from "../components/WeddingEvents";
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <Opening>
       <CoupleIntroduction />
+      <Weddinginvitation/>
       <SaveTheDate />
       <Countdown />
       <WeddingEvents />
