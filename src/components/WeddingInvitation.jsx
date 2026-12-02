@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Suspense, useEffect, useRef } from "react";
@@ -7,21 +8,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Tamari photo no path (extension jo .jpg / .webp hoy to ahiya badlo)
 const GUEST_BG = "/images/gallery/guest_bg.png";
 
-const REVEAL_Y = 24; // text ketla px niche thi upar aave
-const REVEAL_DURATION = 1; // darek item ni animation duration
-const REVEAL_STAGGER = 0.25; // ek pachhi ek vache gap (sec)
-const TRIGGER_START = "top 75%"; // section no top screen na 75% par aave tyare chalu
+const REVEAL_Y = 24;
+const REVEAL_DURATION = 1;
+const REVEAL_STAGGER = 0.25;
+const TRIGGER_START = "top 75%";
 
-// URL mathi aavelu naam saaf karo (khali, lambu, nano-motu akshar)
 function cleanGuestName(value) {
   if (!value) return "";
 
   return value
     .trim()
-    .slice(0, 60) // bahu lambu naam na chale
+    .slice(0, 60)
     .split(/\s+/)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
@@ -31,18 +30,17 @@ function GuestCardContent() {
   const sectionRef = useRef(null);
   const searchParams = useSearchParams();
 
-  // ?guest=Rahul%20Patel -> "Rahul Patel"
   const guestName =
     cleanGuestName(searchParams.get("guest")) || "Our Dear Guest";
 
   useEffect(() => {
-    // Jena phone ma "reduce motion" on hoy temne animation nahi
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
     const ctx = gsap.context(() => {
-      const items = sectionRef.current.querySelectorAll("[data-reveal]");
+      const items =
+        sectionRef.current.querySelectorAll("[data-reveal]");
 
       gsap.fromTo(
         items,
@@ -62,29 +60,27 @@ function GuestCardContent() {
       );
     }, sectionRef);
 
-    // Card browser ma pachhi aave chhe, etle niche na sections na
-    // scroll positions pharithi calculate karo
     ScrollTrigger.refresh();
 
-    // Cleanup
     return () => ctx.revert();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#f8f1e7] text-center"
+      className="relative mx-auto w-full max-w-[620px] min-h-[850px] overflow-hidden bg-[#f8f1e7] text-center"
     >
-      {/* Background photo */}
+      {/* Background Image */}
       <img
         src={GUEST_BG}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-fill"
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-md px-10 py-28">
+      <div className="relative z-10 mx-auto flex min-h-[850px] max-w-md flex-col items-center justify-center px-8 py-24">
+
         <p
           data-reveal
           className="text-[10px] tracking-[5px] text-[#a88b68]"
@@ -92,7 +88,10 @@ function GuestCardContent() {
           A SPECIAL INVITATION FOR
         </p>
 
-        <div data-reveal className="my-5 text-2xl text-[#c3a77e]">
+        <div
+          data-reveal
+          className="my-5 text-2xl text-[#c3a77e]"
+        >
           ❦
         </div>
 
@@ -100,7 +99,7 @@ function GuestCardContent() {
           data-reveal
           className="break-words font-serif text-4xl italic leading-tight text-[#344b60]"
         >
-          {"Dear " + guestName}
+          {guestName}
         </h2>
 
         <div
@@ -128,9 +127,14 @@ function GuestCardContent() {
           className="mt-6 flex items-center justify-center gap-3"
         >
           <div className="h-px w-10 bg-[#c5ad8c]"></div>
-          <span className="font-serif text-2xl text-[#c3a77e]">♡</span>
+
+          <span className="font-serif text-2xl text-[#c3a77e]">
+            ♡
+          </span>
+
           <div className="h-px w-10 bg-[#c5ad8c]"></div>
         </div>
+
       </div>
     </section>
   );

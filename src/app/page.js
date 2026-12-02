@@ -1,4 +1,6 @@
+
 import Opening from "../components/Opening";
+import ScrollReveal from "../components/ScrollReveal";
 import CoupleIntroduction from "../components/CoupleIntroduction";
 import Weddinginvitation from "../components/WeddingInvitation";
 import SaveTheDate from "../components/SaveTheDate";
@@ -15,18 +17,20 @@ import Footer from "../components/Footer";
 export default function Home() {
   return (
     <Opening>
-      <CoupleIntroduction />
-      <Weddinginvitation/>
-      <SaveTheDate />
-      <Countdown />
-      <WeddingEvents />
-      <Venue />
-      <Gallery />
-      <DressCode />
-      <Gift />
-      <RSVP />
-      <MusicPlayer />
-      <Footer />
+      <ScrollReveal>
+        <CoupleIntroduction />
+        <Weddinginvitation />
+        <SaveTheDate />
+        <Countdown />
+        <WeddingEvents />
+        <Venue />
+        <Gallery />
+        <DressCode />
+        <Gift />
+        <RSVP />
+        <MusicPlayer />
+        <Footer />
+      </ScrollReveal>
     </Opening>
   );
 }

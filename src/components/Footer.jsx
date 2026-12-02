@@ -1,9 +1,13 @@
 
+import LottieAnimation from "../components/LottieAnimation";
+
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#344b60] px-5 py-20 text-center">
 
-      <div className="text-3xl text-[#c3a77e]">❀</div>
+      <div className="text-3xl text-[#c3a77e]">
+        ❀
+      </div>
 
       <p className="mt-7 text-[10px] tracking-[5px] text-[#d8c4a4]">
         WITH LOVE & GRATITUDE
@@ -28,11 +32,18 @@ export default function Footer() {
         20 . 12 . 2026
       </p>
 
-      <div className="mt-12 text-3xl text-[#c3a77e]">♡</div>
+      <div className="mt-12 text-3xl text-[#c3a77e]">
+        ♡
+      </div>
 
       <p className="mt-8 text-[9px] tracking-[3px] text-white/50">
         MADE WITH LOVE
       </p>
+
+      {/* Lottie Flower Animation */}
+      <div className="mx-auto mt-8 w-28">
+        <LottieAnimation />
+      </div>
 
     </footer>
   );
